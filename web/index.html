@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en" data-cards="frosted">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>GTA 6 Tips</title>
+    <meta
+      name="description"
+      content="A growing library of GTA 6 tips, gathered from Reddit, news, YouTube and Instagram. Spoilers redacted."
+    />
+    <meta name="theme-color" content="#f4f1ea" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#161514" media="(prefers-color-scheme: dark)" />
+    <meta name="color-scheme" content="light dark" />
+    <script>
+      // Apply the saved theme before first paint (see src/lib/theme.ts).
+      try {
+        var t = localStorage.getItem("gta6tips.theme");
+        if (t === "light" || t === "dark") {
+          document.documentElement.dataset.theme = t;
+          var c = t === "dark" ? "#161514" : "#f4f1ea";
+          document.querySelectorAll('meta[name="theme-color"]').forEach(function (m) {
+            m.content = c;
+          });
+        }
+      } catch (e) {}
+    </script>
+
+    <link rel="manifest" href="%BASE_URL%manifest.webmanifest" />
+    <link rel="icon" type="image/png" sizes="192x192" href="%BASE_URL%icons/icon-192.png" />
+    <link rel="apple-touch-icon" href="%BASE_URL%icons/apple-touch-icon.png" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="GTA6 Tips" />
+
+    <meta property="og:title" content="GTA 6 Tips" />
+    <meta
+      property="og:description"
+      content="A growing library of GTA 6 tips, gathered from Reddit, news, YouTube and Instagram. Spoilers redacted."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://amaninderpreetsingh.github.io/gta6-tips/" />
+    <meta property="og:image" content="https://amaninderpreetsingh.github.io/gta6-tips/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="GTA 6 Tips" />
+    <meta name="twitter:card" content="summary_large_image" />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

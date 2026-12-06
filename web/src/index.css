@@ -1,0 +1,1350 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+/* dark: = forced dark (data-theme="dark"), or a dark device unless forced light. */
+@custom-variant dark {
+  &:where([data-theme="dark"], [data-theme="dark"] *) {
+    @slot;
+  }
+  @media (prefers-color-scheme: dark) {
+    &:where(:root:not([data-theme="light"]), :root:not([data-theme="light"]) *) {
+      @slot;
+    }
+  }
+}
+
+/* Zine palette: paper / ink / link red. Dark mode follows the OS unless the
+   theme switch sets data-theme="light" | "dark" on <html> (see lib/theme.ts). */
+:root {
+  --surface: #fbf9f4; /* cards: a step lighter than the paper */
+  --surface-spoiler: #ebe6da;
+  --nav-h: calc(2.75rem + 0.5rem + 1px); /* 44px buttons + padding + bottom rule */
+  --paper: #f4f1ea;
+  --ink: #1b1b1b;
+  --ink-muted: #55524b;
+  --rule: #1b1b1b;
+  --link: #a3201b;
+
+  /* shadcn/ui tokens mapped onto the zine palette */
+  --radius: 0.125rem;
+  --background: var(--paper);
+  --foreground: var(--ink);
+  --card: var(--paper);
+  --card-foreground: var(--ink);
+  --popover: var(--paper);
+  --popover-foreground: var(--ink);
+  --primary: var(--ink);
+  --primary-foreground: var(--paper);
+  --secondary: #e8e3d8;
+  --secondary-foreground: var(--ink);
+  --muted: #e8e3d8;
+  --muted-foreground: var(--ink-muted);
+  --accent: #e8e3d8;
+  --accent-foreground: var(--ink);
+  --destructive: var(--link);
+  --border: #c9c3b6;
+  --input: #c9c3b6;
+  --ring: var(--link);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #161514;
+    --ink: #e9e5dc;
+    --ink-muted: #a8a397;
+    --rule: #e9e5dc;
+    --link: #e0675f;
+
+    --secondary: #24221f;
+    --muted: #24221f;
+    --accent: #24221f;
+    --border: #3a3733;
+    --input: #3a3733;
+    --surface: #1f1e1c;
+    --surface-spoiler: #121110;
+  }
+}
+:root[data-theme="dark"] {
+  --surface: #1f1e1c;
+  --surface-spoiler: #121110;
+  --paper: #161514;
+  --ink: #e9e5dc;
+  --ink-muted: #a8a397;
+  --rule: #e9e5dc;
+  --link: #e0675f;
+
+  --secondary: #24221f;
+  --muted: #24221f;
+  --accent: #24221f;
+  --border: #3a3733;
+  --input: #3a3733;
+}
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+@theme inline {
+  --font-serif: Georgia, "Times New Roman", Times, serif;
+  --font-mono: "Courier New", Courier, ui-monospace, monospace;
+
+  --color-paper: var(--paper);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-rule: var(--rule);
+  --color-link: var(--link);
+
+  --radius-sm: calc(var(--radius) - 1px);
+  --radius-md: var(--radius);
+  --radius-lg: calc(var(--radius) + 1px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-paper text-ink font-serif antialiased;
+  }
+  a {
+    @apply text-link underline underline-offset-2;
+  }
+  button {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 2px solid var(--link);
+    outline-offset: 2px;
+  }
+}
+
+/* ---- Tips library: print-zine layout ------------------------------------ */
+@layer components {
+  .page {
+    position: relative;
+    z-index: 1;
+    max-width: 42rem;
+    --gutter: 16px;
+    margin-inline: auto;
+    padding-inline: 16px;
+  }
+  @media (min-width: 640px) {
+    .page {
+      max-width: 48rem;
+      padding-inline: 24px;
+    }
+  }
+  @media (min-width: 1024px) {
+    .page {
+      max-width: 78rem;
+      padding-inline: 32px;
+    }
+  }
+
+  .masthead {
+    padding-top: 1.5rem;
+    padding-bottom: 0.6rem;
+    border-bottom: 1px solid var(--rule);
+  }
+  .dateline,
+  .tip-meta,
+  .colophon,
+  .status-line,
+  .section-note {
+    font-family: var(--font-mono);
+  }
+  .masthead h1 {
+    margin: 0 0 0.35rem;
+    font-size: clamp(2.25rem, 9vw, 3rem);
+    font-weight: 700;
+    line-height: 0.95;
+    letter-spacing: -0.025em;
+  }
+  .dateline {
+    margin: 0;
+    font-size: 0.74rem;
+    color: var(--ink-muted);
+  }
+  .dateline-extra {
+    display: none;
+  }
+  @media (min-width: 640px) {
+    .dateline-extra {
+      display: inline;
+    }
+  }
+
+  /* ---- Site nav: inline bar >= 640px, menu button + vertical drawer below -- */
+  .site-nav {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    margin-inline: -16px;
+  }
+  @media (min-width: 640px) {
+    .site-nav {
+      margin-inline: -24px;
+    }
+  }
+  .nav-bar {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    height: var(--nav-h);
+    padding: 0.25rem 16px;
+    border-bottom: 1px solid var(--rule);
+    background: var(--paper);
+  }
+  @media (min-width: 640px) {
+    .nav-bar {
+      gap: 1.25rem;
+      padding-inline: 24px;
+    }
+  }
+  .nav-brand {
+    font-weight: 700;
+    font-size: 1.05rem;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .nav-bar > .nav-brand {
+    margin-right: auto;
+  }
+  .nav-icon-btn,
+  .theme-toggle,
+  .icon-btn {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border: 0;
+    border-radius: 999px;
+    color: var(--ink);
+    background: transparent;
+  }
+  .nav-icon-btn:hover,
+  .theme-toggle:hover,
+  .icon-btn:hover {
+    background: color-mix(in srgb, var(--ink) 8%, transparent);
+  }
+  .nav-bar > .nav-menu-btn {
+    margin-left: -0.6rem; /* optical alignment: the icon, not the hit area, lines up with the page edge */
+  }
+  .nav-bar > .theme-toggle {
+    margin-right: -0.6rem;
+  }
+  .nav-links,
+  .nav-drawer-links {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .nav-links a,
+  .nav-drawer-links a {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .nav-count {
+    font-size: 0.68rem;
+    color: var(--ink-muted);
+  }
+  .nav-links a[aria-current="page"] .nav-count,
+  .nav-drawer-links a[aria-current="page"] .nav-count {
+    color: inherit;
+  }
+  /* Phones: links live in the drawer. */
+  .nav-links {
+    display: none;
+  }
+  @media (min-width: 640px) {
+    .nav-menu-btn {
+      display: none;
+    }
+    .nav-links {
+      display: flex;
+      gap: 1.5rem;
+    }
+    .nav-links a {
+      min-height: 2.75rem;
+      border-bottom: 2px solid transparent;
+    }
+    .nav-links a:hover {
+      border-bottom-color: var(--border);
+    }
+    .nav-links a[aria-current="page"] {
+      border-bottom-color: var(--link);
+    }
+  }
+  .nav-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 40;
+    background: rgb(0 0 0 / 0.35);
+  }
+  .nav-drawer {
+    position: fixed;
+    inset: 0 auto 0 0;
+    z-index: 41;
+    display: flex;
+    flex-direction: column;
+    width: min(18rem, 82vw);
+    padding: 0.25rem 16px 1.5rem;
+    background: var(--paper);
+    border-right: 1px solid var(--rule);
+    overflow-y: auto;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .nav-drawer {
+      animation: nav-slide 160ms ease-out;
+    }
+  }
+  @keyframes nav-slide {
+    from {
+      transform: translateX(-100%);
+    }
+  }
+  .nav-drawer-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 3.25rem;
+    border-bottom: 4px double var(--rule);
+  }
+  .nav-drawer-links li {
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-drawer-links a {
+    justify-content: space-between;
+    min-height: 3.25rem;
+    padding-left: 0.75rem;
+    border-left: 3px solid transparent;
+    font-size: 0.85rem;
+  }
+  .nav-drawer-links a[aria-current="page"] {
+    border-left-color: var(--link);
+    font-weight: 700;
+  }
+  @media (min-width: 640px) {
+    .nav-backdrop,
+    .nav-drawer {
+      display: none;
+    }
+  }
+
+  .sticky-bar {
+    position: sticky;
+    top: var(--nav-h); /* sticks just below the site nav bar */
+    z-index: 10;
+    margin-inline: -16px;
+    padding: 0.75rem 16px 0.6rem;
+    border-bottom: 1px solid transparent;
+  }
+  .sticky-bar[data-stuck] {
+    background: var(--paper);
+    border-bottom-color: var(--rule);
+  }
+  @media (min-width: 640px) {
+    .sticky-bar {
+      margin-inline: -24px;
+      padding-inline: 24px;
+    }
+  }
+
+  .controls-row {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 0.5rem 0.75rem;
+  }
+  .search {
+    position: relative;
+    display: flex;
+    align-items: center;
+    flex: 1 1 auto;
+    min-width: 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  .search-icon {
+    position: absolute;
+    left: 0.15rem;
+    color: var(--ink-muted);
+  }
+  .search input {
+    width: 100%;
+    min-width: 0;
+    padding: 0.4rem 0.25rem 0.4rem 1.5rem;
+    background: transparent;
+    font: inherit;
+    font-size: 1rem;
+    color: var(--ink);
+    outline: none;
+  }
+  .search input::placeholder {
+    color: var(--ink-muted);
+    font-style: italic;
+  }
+  .search:focus-within {
+    border-bottom-color: var(--link);
+    box-shadow: 0 1px 0 var(--link);
+  }
+
+  .sort {
+    display: none;
+    border: 1px solid var(--rule);
+  }
+  .sort button,
+  .chip {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    line-height: 1;
+    padding: 0.5rem 0.6rem;
+    color: var(--ink);
+    background: transparent;
+    white-space: nowrap;
+  }
+  .sort button + button {
+    border-left: 1px solid var(--rule);
+  }
+  .sort button[aria-pressed="true"],
+  .chip[aria-pressed="true"] {
+    background: var(--ink);
+    color: var(--paper);
+  }
+
+  .chips {
+    display: flex;
+    gap: 0.35rem;
+    margin-top: 0.6rem;
+    overflow-x: auto;
+    scrollbar-width: none;
+    /* Let the row scroll edge to edge on phones. */
+    margin-inline: -16px;
+    padding-inline: 16px;
+  }
+  .chips::-webkit-scrollbar {
+    display: none;
+  }
+  @media (min-width: 640px) {
+    .chips {
+      flex-wrap: wrap;
+      margin-inline: 0;
+      padding-inline: 0;
+    }
+  }
+  .chip {
+    border: 1px solid var(--border);
+  }
+  .chip-check {
+    display: none;
+  }
+  @media (min-width: 1024px) {
+    .chip-check {
+      display: inline-block;
+    }
+  }
+  .chip-count {
+    display: none;
+    margin-left: 0.4rem;
+    color: var(--ink-muted);
+  }
+  .chip[aria-pressed="true"] .chip-count {
+    color: inherit;
+    opacity: 0.75;
+  }
+  .ctl-label {
+    display: none;
+  }
+  .chip[aria-pressed="true"] {
+    border-color: var(--ink);
+  }
+  .chip:hover,
+  .sort button:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .status-line {
+    margin: 0;
+    padding: 1.5rem 0;
+    font-size: 0.85rem;
+  }
+
+  .tip {
+    margin-inline: -0.75rem;
+    padding: 1.15rem 0.75rem 1.05rem;
+    border-top: 1px solid var(--border);
+    scroll-margin-top: 12rem;
+  }
+  .tips > .tip:first-child,
+  .tips > h2:first-child + .tip,
+  .tips > .section-note + .tip {
+    border-top-color: transparent;
+  }
+  .tip[data-highlight] {
+    background: color-mix(in srgb, var(--link) 10%, var(--paper));
+    box-shadow: inset 3px 0 0 var(--link);
+    animation: tip-flash 2.6s ease-out both;
+  }
+  @keyframes tip-flash {
+    0%,
+    60% {
+      background: color-mix(in srgb, var(--link) 14%, var(--paper));
+    }
+    100% {
+      background: color-mix(in srgb, var(--link) 4%, var(--paper));
+    }
+  }
+
+  .tip-meta {
+    margin: 0 0 0.35rem;
+    font-size: 0.7rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+  }
+  .badge-new {
+    display: inline-block;
+    margin-right: 0.55rem;
+    padding: 0.1rem 0.3rem;
+    background: var(--link);
+    color: var(--paper);
+    font-weight: 700;
+    letter-spacing: 0.1em;
+  }
+  .tip-title {
+    margin: 0 0 0.3rem;
+    font-size: 1.2rem;
+    font-weight: 700;
+    line-height: 1.3;
+    letter-spacing: -0.005em;
+  }
+  .unverified {
+    display: inline-block;
+    margin-left: 0.5rem;
+    padding: 0.05rem 0.3rem;
+    border: 1px dashed var(--ink-muted);
+    font-family: var(--font-mono);
+    font-size: 0.62rem;
+    font-weight: 400;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+  }
+  .tip-body {
+    margin: 0 0 0.6rem;
+    font-size: 1.03rem;
+    line-height: 1.62;
+  }
+  .tip-steps {
+    margin-top: 0.6rem;
+  }
+  .steps-toggle {
+    font-size: 0.78rem;
+    letter-spacing: 0.04em;
+  }
+  .steps-list {
+    margin: 0.6rem 0 0;
+    padding-left: 1.6rem;
+    max-width: 65ch;
+    list-style: decimal;
+    font-size: 0.95rem;
+    line-height: 1.55;
+    overflow-wrap: anywhere;
+  }
+  .steps-list li + li {
+    margin-top: 0.35rem;
+  }
+  .steps-via {
+    margin: 0.5rem 0 0;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    letter-spacing: 0.04em;
+    color: var(--ink-muted);
+    overflow-wrap: anywhere;
+  }
+  .steps-via[hidden] {
+    display: none;
+  }
+  .steps-via a {
+    color: var(--ink);
+    text-decoration: underline dotted;
+    text-underline-offset: 3px;
+  }
+  .steps-list li::marker {
+    font-family: var(--font-mono);
+    color: var(--ink-muted);
+  }
+  .sources a {
+    text-decoration-thickness: 1px;
+  }
+  /* Source names keep their own case inside the uppercase meta line. */
+  .tip-meta .sources {
+    text-transform: none;
+    letter-spacing: 0.02em;
+  }
+  .more,
+  .steps-toggle,
+  .reveal-cta {
+    font-family: var(--font-mono);
+    font-size: inherit;
+    color: var(--ink);
+    text-decoration: underline dotted;
+    text-underline-offset: 3px;
+    background: none;
+    padding: 0;
+  }
+
+  .spoilers {
+    margin-top: 0.75rem;
+  }
+  .spoilers h2 {
+    margin: 0;
+    padding-top: 0.75rem;
+    border-top: 4px double var(--rule);
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+  .section-note {
+    margin: 0.25rem 0 0.5rem;
+    font-size: 0.74rem;
+    color: var(--ink-muted);
+  }
+  .reveal {
+    display: block;
+    width: 100%;
+    margin-bottom: 0.5rem;
+    text-align: left;
+    background: none;
+    padding: 0;
+    color: var(--ink);
+    font: inherit;
+    font-size: 1.03rem;
+    line-height: 1.5;
+  }
+  .redacted {
+    font-family: var(--font-mono);
+    font-weight: 700;
+    font-size: 0.78rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .hint {
+    font-style: italic;
+  }
+  .bar {
+    display: block;
+    height: 0.95rem;
+    width: 88%;
+    background: #111;
+    box-shadow: 0 1.35rem 0 0 #111;
+    margin: 0.45rem 0 1.8rem;
+    max-width: 30rem;
+  }
+  .reveal-cta {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--ink-muted);
+  }
+  .reveal[aria-expanded="true"] .reveal-cta {
+    margin-left: 0.5rem;
+  }
+  .reveal[aria-expanded="false"] .reveal-cta {
+    display: block;
+  }
+
+  .colophon {
+    margin-top: 2.5rem;
+    padding: 0.75rem 0 3.5rem;
+    border-top: 4px double var(--rule);
+    font-size: 0.74rem;
+    letter-spacing: 0.04em;
+    color: var(--ink-muted);
+    overflow-wrap: anywhere;
+  }
+  .colophon p {
+    margin: 0 0 0.4rem;
+  }
+  .colophon a {
+    color: var(--ink);
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+  }
+  .takedown {
+    margin-top: 0.9rem;
+  }
+  .takedown h2 {
+    margin: 0 0 0.3rem;
+    font-size: inherit;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink);
+  }
+
+  /* Rows fade in as they enter the viewport (CSS scroll timeline; no JS). Opacity
+     only: moving rows would shift tap targets under the finger. */
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .tip {
+        animation: tip-rise linear both;
+        animation-timeline: view();
+        animation-range: entry 0% entry 30%;
+      }
+    }
+  }
+  @keyframes tip-rise {
+    from {
+      opacity: 0.15;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .bar {
+    background: #000;
+    box-shadow:
+      0 1.35rem 0 0 #000,
+      0 0 0 1px #3a3733,
+      0 1.35rem 0 1px #3a3733;
+  }
+}
+:root[data-theme="dark"] .bar {
+  background: #000;
+  box-shadow:
+    0 1.35rem 0 0 #000,
+    0 0 0 1px #3a3733,
+    0 1.35rem 0 1px #3a3733;
+}
+
+/* ---- Desktop layout (>= 1024px) ---------------------------------------------- */
+@layer components {
+  @media (min-width: 1024px) {
+    .site-nav {
+      margin-inline: -32px;
+    }
+    .nav-bar {
+      padding-inline: 32px;
+    }
+    .masthead {
+      padding: 2.25rem 0 1.25rem;
+    }
+    .masthead h1 {
+      margin: 0 0 0.45rem;
+      font-size: 3.25rem;
+      line-height: 1;
+    }
+    .sort {
+      display: flex;
+    }
+    .chip-count {
+      display: inline;
+    }
+
+    /* Sidebar + content. */
+    .layout {
+      display: grid;
+      grid-template-columns: 15.5rem minmax(0, 1fr);
+      gap: 2.25rem;
+      align-items: start;
+      padding-top: 1.75rem;
+    }
+    .sticky-bar,
+    .sticky-bar[data-stuck] {
+      top: calc(var(--nav-h) + 1.25rem);
+      margin: 0;
+      padding: 1.1rem 1.1rem 1.2rem;
+      border: 1px solid var(--border);
+      background: var(--paper);
+      max-height: calc(100vh - var(--nav-h) - 2.5rem);
+      overflow-y: auto;
+    }
+    .controls-row {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0;
+    }
+    .ctl-label {
+      display: block;
+      margin: 1.1rem 0 0.45rem;
+      font-family: var(--font-mono);
+      font-size: 0.62rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+    .controls-row > .ctl-label:first-child {
+      margin-top: 0;
+    }
+    .search {
+      flex: none;
+    }
+    .sort button {
+      flex: 1;
+    }
+    .chips {
+      flex-direction: column;
+      flex-wrap: nowrap;
+      gap: 0;
+      margin-top: 0;
+      overflow: visible;
+      border-top: 1px solid var(--border);
+    }
+    .chip {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.6rem 0.55rem;
+      border: 0;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+    }
+    .chip:hover {
+      text-decoration: none;
+      background: color-mix(in srgb, var(--ink) 6%, var(--paper));
+    }
+    /* Multi-select list: selected rows are tinted with a red bar, bold label and a check,
+       and keep their dividers, so neighbouring selections stay separate rows. */
+    .chips .chip[aria-pressed="true"],
+    .chips .chip[aria-pressed="true"]:hover {
+      background: color-mix(in srgb, var(--ink) 9%, var(--paper));
+      color: var(--ink);
+      border-bottom-color: var(--border);
+      box-shadow: inset 3px 0 0 var(--link);
+      font-weight: 700;
+    }
+    .chips .chip-check {
+      width: 1.1em;
+      margin-left: -0.15em;
+      color: var(--link);
+    }
+    .chips .chip .chip-label {
+      margin-right: auto;
+    }
+    .chips .chip[aria-pressed="true"] .chip-count {
+      color: var(--ink);
+      opacity: 1;
+    }
+
+    /* Tips as a two-column card grid. */
+    .tips {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+      /* An expanded card grows alone; its row neighbour keeps its own height. */
+      align-items: start;
+    }
+    .tips > h2,
+    .tips > .section-note,
+    .tips > .status-line {
+      grid-column: 1 / -1;
+    }
+    .tips.spoilers {
+      margin-top: 0;
+    }
+    .tips.spoilers > h2 {
+      margin-top: 0;
+      padding-top: 0;
+      border-top: 0;
+      line-height: 1;
+    }
+    .tips.spoilers > .section-note {
+      margin: 0 0 0.25rem;
+    }
+    .chip[data-empty]:not([aria-pressed="true"]) .chip-count {
+      opacity: 0.45;
+    }
+    .tip,
+    .tips > .tip:first-child,
+    .tips > h2:first-child + .tip,
+    .tips > .section-note + .tip {
+      display: flex;
+      flex-direction: column;
+      margin: 0;
+      padding: 1.15rem 1.25rem 1rem;
+      border: 1px solid var(--border);
+      background: var(--paper);
+      scroll-margin-top: calc(var(--nav-h) + 2rem);
+      transition: border-color 120ms ease;
+    }
+    .tip:hover {
+      border-color: var(--ink-muted);
+    }
+    main > .status-line {
+      padding-top: 0;
+    }
+    .colophon {
+      margin-top: 2.5rem;
+    }
+  }
+}
+
+/* ---- Compact filter row (< 1024px): search icon, Category menu, Sort ------ */
+@layer components {
+  .controls-row {
+    position: relative;
+  }
+  .search-close {
+    display: none;
+  }
+  /* Our own close button replaces the browser's clear "x". */
+  .search input::-webkit-search-cancel-button {
+    appearance: none;
+    display: none;
+  }
+  /* Compact menus (Category, Sort): small uppercase type like the meta lines, not form
+     fields. 44px tall to tap; the current choice is underlined in red when active. */
+  .menu {
+    position: relative;
+    flex: none;
+  }
+  .menu-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    height: 2.75rem;
+    padding: 0 0.15rem;
+    border: 0;
+    font-family: var(--font-mono);
+    /* Bold like the TODAY day headers: thin Courier at this size is hard to read. */
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink);
+    background: none;
+    white-space: nowrap;
+  }
+  .menu-btn .menu-key {
+    color: var(--ink-muted);
+  }
+  .menu-btn .menu-val {
+    margin-left: 0.15em;
+  }
+  .menu-btn:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  .menu-btn[data-active] {
+    box-shadow: inset 0 -2px 0 var(--link);
+  }
+  .menu-btn[data-active] .cat-n {
+    color: var(--link);
+  }
+  .menu-panel {
+    position: absolute;
+    top: calc(100% + 0.25rem);
+    left: 0;
+    z-index: 30;
+    width: min(17rem, calc(100vw - 32px));
+    padding: 0.35rem 0;
+    border: 1px solid var(--rule);
+    background: var(--paper);
+    box-shadow: 0 10px 28px rgb(0 0 0 / 0.14);
+  }
+  .menu-panel[data-align="end"] {
+    left: auto;
+    right: 0;
+    width: min(13rem, calc(100vw - 32px));
+  }
+  .menu-opt {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    min-height: 2.75rem;
+    padding: 0 0.9rem;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+  .menu-opt:hover {
+    background: color-mix(in srgb, var(--ink) 6%, var(--paper));
+  }
+  .menu-opt input {
+    width: 1rem;
+    height: 1rem;
+    accent-color: var(--ink);
+  }
+  .menu-actions {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 0.25rem;
+    padding: 0.5rem 0.9rem 0.25rem;
+    border-top: 1px solid var(--border);
+  }
+  .menu-actions button {
+    min-height: 2.25rem;
+    padding: 0 0.25rem;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink);
+    background: none;
+    text-decoration: underline dotted;
+    text-underline-offset: 3px;
+  }
+  .menu-actions button:disabled {
+    color: var(--ink-muted);
+    text-decoration: none;
+  }
+
+  @media (max-width: 1023.98px) {
+    .controls-row {
+      align-items: center;
+      gap: 0.5rem;
+    }
+    /* One row of type with a hairline under it: [search]  CATEGORY ▾ ...... SORT: NEWEST ▾ */
+    .controls-row {
+      border-bottom: 1px solid var(--border);
+    }
+    .sort-menu {
+      margin-left: auto;
+    }
+    /* Pinned, the bar draws its own bottom rule: drop the row's hairline (one line, not two). */
+    .sticky-bar[data-stuck] .controls-row {
+      border-bottom-color: transparent;
+    }
+    .search-toggle {
+      margin-left: -0.6rem;
+    }
+    /* Collapsed: only the icon. Open: the field fills the row with a close button. */
+    .search {
+      display: none;
+    }
+    .controls-row[data-search-open] .search {
+      display: flex;
+      flex: 1 1 auto;
+    }
+    /* Open search: the field takes the first line, Category + Sort wrap below it,
+       so search, category and sort still combine. */
+    .controls-row[data-search-open] {
+      flex-wrap: wrap;
+    }
+    .controls-row[data-search-open] .search-toggle {
+      display: none;
+    }
+    .controls-row[data-search-open] .search {
+      flex: 1 0 100%;
+      min-width: 0;
+    }
+    .search-close {
+      display: inline-flex;
+      width: 2.25rem;
+      height: 2.25rem;
+    }
+    /* Category chips are replaced by the Category menu. */
+    .chips {
+      display: none;
+    }
+  }
+  @media (min-width: 1024px) {
+    .search-toggle,
+    .menu {
+      display: none;
+    }
+  }
+}
+
+/* ---- Cards, day headers, spoiler cards, active filters (all sizes) -------- */
+@layer components {
+  .tips {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+  .tip,
+  .tips > .tip:first-child,
+  .tips > h2:first-child + .tip,
+  .tips > .section-note + .tip {
+    margin: 0;
+    padding: 1rem 1rem 0.95rem;
+    border: 1px solid var(--border);
+    background: var(--surface);
+  }
+  /* Spoilers: a darker card with a faint hatch, so they read as their own kind of item. */
+  .tip.spoiler,
+  .tips > .tip.spoiler:first-child,
+  .tips > .section-note + .tip.spoiler {
+    background:
+      repeating-linear-gradient(-45deg, transparent 0 7px, color-mix(in srgb, var(--ink) 4%, transparent) 7px 8px),
+      var(--surface-spoiler);
+    border-style: dashed;
+    border-color: var(--ink-muted);
+  }
+  .tip-body {
+    margin-bottom: 0;
+  }
+  .day-head {
+    margin: 0.75rem 0 -0.15rem;
+    padding: 0 0.1rem;
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink);
+  }
+  .day-head:first-of-type {
+    margin-top: 0.25rem;
+  }
+  /* The day label sits on a paper chip so the map never runs through it. */
+  .day-head {
+    align-self: flex-start;
+    background: var(--paper);
+    padding: 0.15rem 0.4rem;
+    margin-left: -0.4rem;
+  }
+
+  .active-filters {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem;
+    margin-top: 0.55rem;
+  }
+  .af-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    min-height: 2.75rem;
+    padding: 0 0.55rem;
+    border: 1px solid var(--ink);
+    background: var(--ink);
+    color: var(--paper);
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .af-clear {
+    min-height: 2.75rem;
+    padding: 0 0.3rem;
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink);
+    background: none;
+    text-decoration: underline dotted;
+    text-underline-offset: 3px;
+  }
+
+  @media (max-width: 1023.98px) {
+    /* The stuck bar already has its own rule; no second line under it. */
+    .sticky-bar[data-stuck] {
+      border-bottom-color: var(--border);
+    }
+    .masthead {
+      border-bottom: 0;
+    }
+  }
+  @media (min-width: 1024px) {
+    .active-filters {
+      display: none;
+    }
+    .tips {
+      display: grid;
+      gap: 1rem;
+    }
+    .tips > .day-head {
+      grid-column: 1 / -1;
+    }
+    .tip,
+    .tips > .tip:first-child,
+    .tips > h2:first-child + .tip,
+    .tips > .section-note + .tip {
+      padding: 1.15rem 1.25rem 1rem;
+    }
+  }
+}
+
+/* ---- Hide-on-scroll filter bar (< 1024px) --------------------------------- */
+@layer components {
+  @media (max-width: 1023.98px) {
+    .sticky-bar {
+      transition:
+        transform 220ms ease,
+        visibility 0s linear 0s;
+    }
+    /* Slides up under the nav bar. Stays while it is in use: typing in search, keyboard
+       focus inside, or the Category menu open (a leftover tap focus doesn't count).
+       visibility keeps hidden controls out of the tab order. */
+    .sticky-bar[data-hidden]:not(:has(input:focus, :focus-visible, .menu-panel)) {
+      transform: translateY(calc(-100% - 1px));
+      visibility: hidden;
+      transition:
+        transform 220ms ease,
+        visibility 0s linear 220ms;
+    }
+  }
+  @media (max-width: 1023.98px) and (prefers-reduced-motion: reduce) {
+    .sticky-bar,
+    .sticky-bar[data-hidden]:not(:has(input:focus, :focus-visible, .menu-panel)) {
+      transition: none;
+    }
+  }
+}
+
+/* ---- Frosted cards ---------------------------------------------------------
+   On while <html data-cards="frosted"> (web/index.html). To go back to solid
+   cards, delete that attribute; nothing else changes. Spoiler cards stay solid. */
+:root {
+  /* Frost strength: how much of the card is surface (rest shows the map) and the blur. */
+  --frost-surface: 50%;
+  --frost-blur: 3px;
+}
+@layer components {
+  [data-cards="frosted"] .tip:not(.spoiler) {
+    background-color: color-mix(in srgb, var(--surface) var(--frost-surface), transparent);
+    -webkit-backdrop-filter: blur(var(--frost-blur)) saturate(1.1);
+    backdrop-filter: blur(var(--frost-blur)) saturate(1.1);
+  }
+  /* Bars that text scrolls under stay mostly solid so it doesn't get busy. */
+  [data-cards="frosted"] .sticky-bar {
+    background-color: color-mix(in srgb, var(--surface) 85%, transparent);
+    -webkit-backdrop-filter: blur(8px) saturate(1.1);
+    backdrop-filter: blur(8px) saturate(1.1);
+  }
+  /* The phone filter bar only gets a surface once pinned. */
+  @media (max-width: 1023.98px) {
+    [data-cards="frosted"] .sticky-bar:not([data-stuck]) {
+      background-color: transparent;
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
+    }
+  }
+}
+
+/* ---- "New since your last visit" line ------------------------------------- */
+@layer components {
+  .whats-new {
+    margin: 0.55rem 0 0;
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    color: var(--ink-muted);
+  }
+  .whats-new-btn {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    margin-block: -0.6rem;
+    padding: 0;
+    font: inherit;
+    color: var(--ink);
+    background: none;
+    text-decoration: underline dotted;
+    text-underline-offset: 3px;
+  }
+  .whats-new-btn .badge-new {
+    text-decoration: none;
+    text-transform: uppercase;
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+  }
+}
+
+/* Narrow phones: keep the bold menu text at 12px and make the row fit. Below 375px
+   (Display Zoom, small Androids) the " · n" counts on Category/Source are visually hidden
+   (the red underline still marks an active filter; screen readers still hear the count). */
+@layer components {
+  @media (max-width: 419.98px) {
+    .menu-btn {
+      font-size: 0.75rem;
+      letter-spacing: 0.02em;
+    }
+    .controls-row {
+      gap: 0.4rem;
+    }
+  }
+  @media (max-width: 374.98px) {
+    .controls-row {
+      gap: 0.3rem;
+    }
+    .menu-btn .cat-n {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+  }
+}
+
+/* ---- Phones (< 640px): three menus on one row -------------------------------
+   [search]  CATEGORY ▾  SOURCE ▾ ……… SORT ▾
+   Sort shows only "SORT" (the current value stays in its accessible name, and a red
+   underline marks a non-default sort). Panels open full-width under the row so they
+   never run off a small screen. */
+@layer components {
+  @media (max-width: 639.98px) {
+    .controls-row {
+      position: relative;
+    }
+    .controls-row .menu {
+      position: static;
+    }
+    .controls-row .menu-panel,
+    .controls-row .menu-panel[data-align="end"] {
+      left: 0;
+      right: 0;
+      width: auto;
+      top: calc(100% + 0.15rem);
+    }
+    .sort-menu .menu-val,
+    .sort-menu .menu-colon {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+    .sort-menu .menu-btn .menu-key {
+      color: var(--ink);
+    }
+  }
+}

@@ -1,0 +1,26 @@
+# secrets / personal runtime state — never commit
+.claude_token
+browser-profile/
+state.json
+*.log
+.pw_out.json
+.art_in.json
+.art_out.json
+pw_test.json
+latest.md
+digests/
+# public Pages checkout (separate repo)
+site/
+# build / deps
+node_modules/
+dist/
+__pycache__/
+.DS_Store
+.orch-brief.md
+# web app (web/)
+web/node_modules/
+web/dist/
+web/test-results/
+web/playwright-report/
+# runtime tips store (published copy lives in site/tips.json)
+/data/

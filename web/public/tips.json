@@ -1,0 +1,565 @@
+{
+  "updated": "2026-11-18T11:12:00Z",
+  "tips": [
+    {
+      "id": "t-e93b73fb",
+      "title": "Rob low-security shops first",
+      "body": "Check the map for each shop's potential take and security level before going in. Everything in the starting area except the bank is low security and usually needs only one character.",
+      "category": "money",
+      "spoiler": false,
+      "hint": null,
+      "unverified": false,
+      "sources": [
+        {
+          "name": "GameSpot",
+          "url": "https://www.gamespot.com/articles/gta-6-tips-everything-i-wish-i-knew-before-i-started-playing/"
+        },
+        {
+          "name": "Sportskeeda",
+          "url": "https://www.sportskeeda.com/gta/best-gta-6-early-game-tips-know"
+        },
+        {
+          "name": "MSN",
+          "url": "https://www.msn.com/en-us/gaming/gaming-platforms/8-gta-6-tips-the-game-doesn-t-tell-you-from-someone-who-s-played-for-140-hours/ar-AA2hHA51"
+        }
+      ],
+      "first_seen": "2026-11-16T11:06:00Z",
+      "last_seen": "2026-11-18T11:12:00Z",
+      "steps": null
+    },
+    {
+      "id": "t-c36f383d",
+      "title": "Scout and plan the getaway",
+      "body": "Drive the area first, reverse-park in front of the target, and set a GPS destination before you go in. Wear a mask to be harder to identify.",
+      "category": "money",
+      "spoiler": false,
+      "hint": null,
+      "unverified": false,
+      "sources": [
+        {
+          "name": "Sportskeeda",
+          "url": "https://www.sportskeeda.com/gta/best-gta-6-early-game-tips-know"
+        }
+      ],
+      "first_seen": "2026-11-16T11:06:00Z",
+      "last_seen": "2026-11-16T11:06:00Z",
+      "steps": [
+        "Open the map and mark the shop you want to hit.",
+        "Check the getaway route before you go in.",
+        "Park the car facing the exit.",
+        "Leave through the planned route and lose the heat."
+      ],
+      "steps_source": {
+        "name": "IGN Wiki",
+        "url": "https://www.ign.com/wikis/gta-6/getaway"
+      }
+    },
+    {
+      "id": "t-481e9049",
+      "title": "Spend early cash on mobility",
+      "body": "A cheap registered car and a few RydeMe trips save more time than early cosmetics. Put the rest toward a suppressor before bigger jobs.",
+      "category": "money",
+      "spoiler": false,
+      "hint": null,
+      "unverified": false,
+      "sources": [
+        {
+          "name": "GameSpot",
+          "url": "https://www.gamespot.com/articles/best-ways-to-spend-your-money-in-gta-6/"
+        },
+        {
+          "name": "GameSpot",
+          "url": "https://www.gamespot.com/articles/gta-6-tips-everything-i-wish-i-knew-before-i-started-playing/"
+        }
+      ],
+      "first_seen": "2026-11-17T11:10:00Z",
+      "last_seen": "2026-11-17T11:10:00Z",
+      "steps": [
+        "Buy a bike or a fast car first.",
+        "Save the vehicle at your safehouse.",
+        "Use it to reach the next job quickly."
+      ]
+    },
+    {
+      "id": "t-1c1b757a",
+      "title": "Use silencers for every crime",
+      "body": "Cops are hyper-aware of gunfire, so suppressors are the most important attachment for crimes. Other muzzle attachments and grips help with recoil.",
+      "category": "combat",
+      "spoiler": false,
+      "hint": null,
+      "unverified": false,
+      "sources": [
+        {
+          "name": "Sportskeeda",
+          "url": "https://www.sportskeeda.com/gta/best-gta-6-early-game-tips-know"
+        },
+        {
+          "name": "GameSpot",
+          "url": "https://www.gamespot.com/articles/gta-6-tips-everything-i-wish-i-knew-before-i-started-playing/"
+        }
+      ],
+      "first_seen": "2026-11-16T11:06:00Z",
+      "last_seen": "2026-11-17T11:10:00Z",
+      "steps": [
+        "Press the Focus Mode button to slow time.",
+        "Tag targets while time is slowed.",
+        "Release the button and fire at every tagged target. Supercalifragilisticexpialidocious_unbrokenlongwordtestingwrapbehaviourhere_1234567890"
+      ]
+    },
+    {
+      "id": "t-c9c6838a",
+      "title": "Focus Mode slows time",
+      "body": "Click both sticks with a gun out to slow time for aiming. Out of combat it highlights enemies in red, interactables in yellow and cash in green.",
+      "category": "combat",
+      "spoiler": false,
+      "hint": null,
+      "unverified": false,
+      "sources": [
+        {
+          "name": "GameSpot",
+          "url": "https://www.gamespot.com/articles/gta-6-tips-everything-i-wish-i-knew-before-i-started-playing/"
+        },
+        {
+          "name": "MSN",
+          "url": "https://www.msn.com/en-us/gaming/gaming-platforms/8-gta-6-tips-the-game-doesn-t-tell-you-from-someone-who-s-played-for-140-hours/ar-AA2hHA51"
+        },
+        {
+          "name": "JoblessGarrett",
+          "url": "https://www.youtube.com/watch?v=6wcTNmcugdY"
+        },
+        {
+          "name": "PCMag",
+          "url": "https://www.youtube.com/watch?v=L4iX9fWstcc"
+        },
+        {
+          "name": "r/GTA6",
+          "url": "https://www.reddit.com/r/GTA6/comments/1xzcoml/gta_6_review_spoilerfree/"
+        }
+      ],
+      "first_seen": "2026-11-16T11:06:00Z",
+      "last_seen": "2026-11-18T11:12:00Z",
+      "steps": null
+    },
+    {
+      "id": "t-b9b79d32",
+      "title": "Avoid guns in early scuffles",
+      "body": "Firing raises heat and may trigger a wanted level, so use melee against knife-wielding gang members.",
+      "category": "combat",
+      "spoiler": false,
+      "hint": null,
+      "unverified": false,
+      "sources": [
+        {
+          "name": "Beebom",
+          "url": "https://beebom.com/gta-6-gear-up-mission/"
+        }
+      ],
+      "first_seen": "2026-11-17T11:10:00Z",
+      "last_seen": "2026-11-17T11:10:00Z"
+    },
+    {
+      "id": "t-36047fa7",
+      "title": "Expect a real aiming learning curve",
+      "body": "Reviews say aiming needs real precision and weapons have unique handling, so expect a learning curve compared with GTA 5.",
+      "category": "combat",
+      "spoiler": false,
+      "hint": null,
+      "unverified": false,
+      "sources": [
+        {
+          "name": "r/GTA6",
+          "url": "https://www.reddit.com/r/GTA6/comments/1xzcoml/gta_6_review_spoilerfree/"
+        }
+      ],
+      "first_seen": "2026-11-18T11:12:00Z",
+      "last_seen": "2026-11-18T11:12:00Z",
+      "steps": null
+    },
+    {
+      "id": "t-fb0c349c",
+      "title": "Check a car's security first",
+      "body": "Hold D-pad up to open the Waink app and highlight a car to see its security system, sell cost and registration cost. High-end keyless cars need a key cloner.",
+      "category": "driving",
+      "spoiler": false,
+      "hint": null,
+      "unverified": false,
+      "sources": [
+        {
+          "name": "GameSpot",
+          "url": "https://www.gamespot.com/articles/gta-6-tips-everything-i-wish-i-knew-before-i-started-playing/"
+        },
+        {
+          "name": "PCMag",
+          "url": "https://www.youtube.com/watch?v=L4iX9fWstcc"
+        }
+      ],
+      "first_seen": "2026-11-16T11:06:00Z",
+      "last_seen": "2026-11-16T11:06:00Z",
+      "steps": null
+    },
+    {
+      "id": "t-83f1d92e",
+      "title": "Register cars you want to keep",
+      "body": "Pay the fee at Pay 'n' Spray, which is cheaper for worse cars. Registered cars can then be summoned through the Scooter Bros app.",
+      "category": "driving",
+      "spoiler": false,
+      "hint": null,
+      "unverified": false,
+      "sources": [
+        {
+          "name": "GameSpot",
+          "url": "https://www.gamespot.com/articles/gta-6-tips-everything-i-wish-i-knew-before-i-started-playing/"
+        }
+      ],
+      "first_seen": "2026-11-16T11:06:00Z",
+      "last_seen": "2026-11-16T11:06:00Z",
+      "steps": null
+    },
+    {
+      "id": "t-a458085b",
+      "title": "Auto-drive for chill cruising",
+      "body": "Set a destination, start the engine, hold Down, press Options, then hold Circle to activate it and enjoy the radio.",
+      "category": "driving",
+      "spoiler": false,
+      "hint": null,
+      "unverified": false,
+      "sources": [
+        {
+          "name": "r/GTA6",
+          "url": "https://www.reddit.com/comments/1xzm6wn"
+        }
+      ],
+      "first_seen": "2026-11-17T11:10:00Z",
+      "last_seen": "2026-11-17T11:10:00Z",
+      "steps": null
+    },
+    {
+      "id": "t-f701a10e",
+      "title": "Shake the cops by changing your look",
+      "body": "Police track your clothing and vehicle description. Switch outfits, keep spares in your trunk, or ditch the car to throw them off.",
+      "category": "driving",
+      "spoiler": false,
+      "hint": null,
+      "unverified": false,
+      "sources": [
+        {
+          "name": "Sportskeeda",
+          "url": "https://www.sportskeeda.com/gta/best-gta-6-early-game-tips-know"
+        },
+        {
+          "name": "r/GTA6",
+          "url": "https://www.reddit.com/r/GTA6/comments/1xzcoml/gta_6_review_spoilerfree/"
+        },
+        {
+          "name": "GameSpot",
+          "url": "https://www.gamespot.com/articles/gta-6-tips-everything-i-wish-i-knew-before-i-started-playing/"
+        },
+        {
+          "name": "r/GTA6",
+          "url": "https://www.reddit.com/r/GTA6/comments/1xzd4x2/10_pros_and_10_cons_after_100_hours_of_gameplay/"
+        }
+      ],
+      "first_seen": "2026-11-17T11:10:00Z",
+      "last_seen": "2026-11-18T11:12:00Z",
+      "steps": null
+    },
+    {
+      "id": "t-2d397c5c",
+      "title": "Bigfoot sightings in Vice City",
+      "body": "Several players report a Bigfoot encounter while driving at night, likely a San Andreas nod. Whether it happens for everyone is unclear.",
+      "category": "exploration",
+      "spoiler": false,
+      "hint": null,
+      "unverified": true,
+      "sources": [
+        {
+          "name": "r/GTA",
+          "url": "https://www.reddit.com/comments/1xzltvy"
+        }
+      ],
+      "first_seen": "2026-11-17T11:10:00Z",
+      "last_seen": "2026-11-17T11:10:00Z",
+      "steps": null
+    },
+    {
+      "id": "t-781433c2",
+      "title": "Mystery side missions have no markers",
+      "body": "Some elaborate side missions have no waypoints and need clue-hunting with the in-game notebook.",
+      "category": "exploration",
+      "spoiler": false,
+      "hint": null,
+      "unverified": false,
+      "sources": [
+        {
+          "name": "r/GTA6",
+          "url": "https://www.reddit.com/r/GTA6/comments/1xzf6ui/jason_schreier_one_incredible_thing_about_gtavi/"
+        }
+      ],
+      "first_seen": "2026-11-16T11:06:00Z",
+      "last_seen": "2026-11-16T11:06:00Z",
+      "steps": null
+    },
+    {
+      "id": "t-88098d40",
+      "title": "Airliners are flyable",
+      "body": "You walk through the cabin to reach the cockpit before taking off.",
+      "category": "exploration",
+      "spoiler": false,
+      "hint": null,
+      "unverified": true,
+      "sources": [
+        {
+          "name": "r/GTA6",
+          "url": "https://www.reddit.com/comments/1xzexp2"
+        }
+      ],
+      "first_seen": "2026-11-18T11:12:00Z",
+      "last_seen": "2026-11-18T11:12:00Z",
+      "steps": null
+    },
+    {
+      "id": "t-a8080b43",
+      "title": "Grab the Macizo Cigar",
+      "body": "After the Pipework mission, pick up the Macizo Cigar from the street outside for an optional reward.",
+      "category": "exploration",
+      "spoiler": false,
+      "hint": null,
+      "unverified": false,
+      "sources": [
+        {
+          "name": "Beebom",
+          "url": "https://beebom.com/gta-6-pipework-mandy-rent-mission/"
+        }
+      ],
+      "first_seen": "2026-11-18T11:12:00Z",
+      "last_seen": "2026-11-18T11:12:00Z",
+      "steps": null
+    },
+    {
+      "id": "t-022d11d4",
+      "title": "No 60fps mode on console",
+      "body": "PS5 Pro holds a near-stable 30fps. Base PS5, Series X and Series S dip more often, with Series S reported worst.",
+      "category": "settings",
+      "spoiler": false,
+      "hint": null,
+      "unverified": false,
+      "sources": [
+        {
+          "name": "r/GTA",
+          "url": "https://www.reddit.com/comments/1xzh8ka"
+        },
+        {
+          "name": "r/GTA",
+          "url": "https://www.reddit.com/comments/1xz0ljx"
+        },
+        {
+          "name": "YouTube",
+          "url": "https://www.youtube.com/watch?v=pmNSuN0N6wg"
+        }
+      ],
+      "first_seen": "2026-11-16T11:06:00Z",
+      "last_seen": "2026-11-17T11:10:00Z",
+      "steps": null
+    },
+    {
+      "id": "t-212290fa",
+      "title": "TV motion smoothing helps 30fps",
+      "body": "On Samsung or LG sets, interpolation makes 30fps feel closer to 40-50fps. Turn VRR and 120Hz off for it to work.",
+      "category": "settings",
+      "spoiler": false,
+      "hint": null,
+      "unverified": false,
+      "sources": [
+        {
+          "name": "r/GTA",
+          "url": "https://www.reddit.com/comments/1xz0ljx"
+        },
+        {
+          "name": "YouTube",
+          "url": "https://www.youtube.com/watch?v=Dl5XCC1_mds"
+        }
+      ],
+      "first_seen": "2026-11-17T11:10:00Z",
+      "last_seen": "2026-11-17T11:10:00Z",
+      "steps": null
+    },
+    {
+      "id": "t-65bef46f",
+      "title": "Lock high-refresh monitors to 30 multiples",
+      "body": "Set the refresh rate to a multiple of 30, or use console mode, to avoid choppy frame pulldown on OLED monitors.",
+      "category": "settings",
+      "spoiler": false,
+      "hint": null,
+      "unverified": false,
+      "sources": [
+        {
+          "name": "r/GTA",
+          "url": "https://www.reddit.com/comments/1xzdzk8"
+        }
+      ],
+      "first_seen": "2026-11-18T11:12:00Z",
+      "last_seen": "2026-11-18T11:12:00Z",
+      "steps": null
+    },
+    {
+      "id": "t-b1861958",
+      "title": "Sprint moved to the left stick",
+      "body": "Sprint now defaults to clicking the left stick instead of a face button, and you can remap it in the controls menu.",
+      "category": "settings",
+      "spoiler": false,
+      "hint": null,
+      "unverified": false,
+      "sources": [
+        {
+          "name": "GameSpot",
+          "url": "https://www.gamespot.com/articles/gta-6-finally-changed-the-default-rockstar-game-controls/"
+        }
+      ],
+      "first_seen": "2026-11-16T11:06:00Z",
+      "last_seen": "2026-11-16T11:06:00Z",
+      "steps": null
+    },
+    {
+      "id": "t-d3aabfab",
+      "title": "Known launch bugs to watch for",
+      "body": "Reported issues include planes taking no damage, falling through the floor, and the phone or shower causing black screens.",
+      "category": "glitches",
+      "spoiler": false,
+      "hint": null,
+      "unverified": false,
+      "sources": [
+        {
+          "name": "r/GTA6",
+          "url": "https://www.reddit.com/comments/1xzmtae"
+        },
+        {
+          "name": "r/GTA6",
+          "url": "https://www.reddit.com/r/GTA6/comments/1xzc7el/gta_vi_launch_day_bugs_glitches_megathread/"
+        }
+      ],
+      "first_seen": "2026-11-16T11:06:00Z",
+      "last_seen": "2026-11-18T11:12:00Z",
+      "steps": null
+    },
+    {
+      "id": "t-fc55e03c",
+      "title": "Xbox temporary network issue fix",
+      "body": "If Xbox shows a temporary network issue on boot, choose the offline button to load in.",
+      "category": "glitches",
+      "spoiler": false,
+      "hint": null,
+      "unverified": false,
+      "sources": [
+        {
+          "name": "r/GTA6",
+          "url": "https://www.reddit.com/r/GTA6/comments/1xzc7el/gta_vi_launch_day_bugs_glitches_megathread/"
+        }
+      ],
+      "first_seen": "2026-11-17T11:10:00Z",
+      "last_seen": "2026-11-17T11:10:00Z",
+      "steps": null
+    },
+    {
+      "id": "t-2f9a7e0d",
+      "title": "Eat, sleep, shower and work out",
+      "body": "These keep Health, Stamina and Focus buffed. Lifting raises Health, cardio raises Stamina, and fishing, pool or golf raise Focus.",
+      "category": "advice",
+      "spoiler": false,
+      "hint": null,
+      "unverified": false,
+      "sources": [
+        {
+          "name": "GameSpot",
+          "url": "https://www.gamespot.com/articles/gta-6-tips-everything-i-wish-i-knew-before-i-started-playing/"
+        },
+        {
+          "name": "Insider Gaming",
+          "url": "https://insider-gaming.com/how-fitness-works-gta-6-strength-cardio-focus/"
+        }
+      ],
+      "first_seen": "2026-11-16T11:06:00Z",
+      "last_seen": "2026-11-17T11:10:00Z",
+      "steps": null
+    },
+    {
+      "id": "t-60fe58e1",
+      "title": "Skip the GameSpot review for now",
+      "body": "One player says the GameSpot review has story and character spoilers. IGN and Digital Foundry were reported spoiler-free so far.",
+      "category": "advice",
+      "spoiler": false,
+      "hint": null,
+      "unverified": false,
+      "sources": [
+        {
+          "name": "r/GTA6",
+          "url": "https://www.reddit.com/r/GTA6/comments/1xzlzg7/do_not_watch_the_game_spot_review/"
+        }
+      ],
+      "first_seen": "2026-11-18T11:12:00Z",
+      "last_seen": "2026-11-18T11:12:00Z",
+      "steps": null
+    },
+    {
+      "id": "t-eaa8f8eb",
+      "title": "Gear Up mission shopping list",
+      "body": "In the second mission Jason buys a longarm from Chuck's Tackle and Shot with $547, then gets ambushed by three Kingfisher gang members.",
+      "category": "advice",
+      "spoiler": true,
+      "hint": "An early-game mission detail",
+      "unverified": false,
+      "sources": [
+        {
+          "name": "Beebom",
+          "url": "https://beebom.com/gta-6-gear-up-mission/"
+        }
+      ],
+      "first_seen": "2026-11-16T11:06:00Z",
+      "last_seen": "2026-11-16T11:06:00Z",
+      "steps": null
+    },
+    {
+      "id": "t-68185f6e",
+      "title": "Endings change with your choices",
+      "body": "Cheats stay locked until you finish the main story, and the campaign's multiple endings change based on how you play.",
+      "category": "advice",
+      "spoiler": true,
+      "hint": "A reported detail about the game's structure",
+      "unverified": false,
+      "sources": [
+        {
+          "name": "r/GTA6",
+          "url": "https://www.reddit.com/r/GTA6/comments/1xzd4x2/10_pros_and_10_cons_after_100_hours_of_gameplay/"
+        }
+      ],
+      "first_seen": "2026-11-17T11:10:00Z",
+      "last_seen": "2026-11-17T11:10:00Z",
+      "steps": null
+    },
+    {
+      "id": "t-218c7274",
+      "title": "What happens in Pipework",
+      "body": "In the Pipework mission Jason fixes Mandy's blocked sink to cover Brian's rent. Mandy makes a move on him and Jason refuses.",
+      "category": "exploration",
+      "spoiler": true,
+      "hint": "A story mission's plot details",
+      "unverified": false,
+      "sources": [
+        {
+          "name": "Beebom",
+          "url": "https://beebom.com/gta-6-pipework-mandy-rent-mission/"
+        }
+      ],
+      "first_seen": "2026-11-18T11:12:00Z",
+      "last_seen": "2026-11-18T11:12:00Z",
+      "steps": [
+        "Accept the Pipework mission from the rent board.",
+        "Keep Mandy close during the first stage.",
+        "Pick the quiet option at the final choice."
+      ],
+      "steps_source": {
+        "name": "Pipework Wiki",
+        "url": "https://wiki.example.com/pipework"
+      }
+    }
+  ]
+}
